@@ -286,3 +286,19 @@ export const VirEnv_52: Readonly<any> = {
     [0.00396894311981982 + 0.002, 0.00474566607491071 + 0.002], // Northeast coordinates (lng,lat)
   ],
 };
+
+// Radebeul. The 3D world is a mirror image of the source map (Radebeul_Endversion.jpg in the VE repo),
+// so the overlay is that image flipped upside down. Its placement (about 1750 x 1613 m, turned 0.5 degrees)
+// was fitted to the house colliders of the VE prefab, not taken from the hidden map plane, which is ~80 m off.
+export const VirEnv_60: Readonly<any> = {
+  overlayCoords: [
+    [-0.00078380420462, 0.01382849227097],
+    [0.01497910615478, 0.01396482488393],
+    [0.01510587334877, -0.00043155959798],
+    [-0.00065703701064, -0.00056789221094],
+  ],
+  bounds: [
+    [-0.00078380420462 - 0.002, -0.00056789221094 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.01510587334877 + 0.002, 0.01396482488393 + 0.002], // Northeast coordinates (lng,lat)
+  ],
+};

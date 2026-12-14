@@ -16,7 +16,8 @@ import {
   VirEnv_47,
   VirEnv_50,
   VirEnv_51,
-  VirEnv_52
+  VirEnv_52,
+  VirEnv_60
 } from "./virEnvsProperties";
 
 export const virEnvLayers: Readonly<any> = {
@@ -590,5 +591,17 @@ export const virEnvLayers: Readonly<any> = {
     bounds: VirEnv_52.bounds,
     center: [0.00198508411081081, 0.00237327009276786],
     zoom: 17,
+  },
+  // about 1.7 x 1.6 km, four times wider than the other street envs, hence the lower zoom
+  VirEnv_60: {
+    name: "Radebeul",
+    initialPosition: {
+      lng: 741.7 / 111000,
+      lat: 1159.1 / 112000,
+    },
+    overlayCoords: VirEnv_60.overlayCoords,
+    bounds: VirEnv_60.bounds,
+    center: [0.00716103457207, 0.0066984663365],
+    zoom: 15,
   },
 };
