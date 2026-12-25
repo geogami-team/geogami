@@ -19,7 +19,8 @@ import {
   VirEnv_52,
   VirEnv_60,
   VirEnv_61,
-  VirEnv_62
+  VirEnv_62,
+  VirEnv_63
 } from "./virEnvsProperties";
 
 export const virEnvLayers: Readonly<any> = {
@@ -626,6 +627,17 @@ export const virEnvLayers: Readonly<any> = {
     overlayCoords: VirEnv_62.overlayCoords,
     bounds: VirEnv_62.bounds,
     center: [0.00187646033095, 0.00236668880071],
+    zoom: 17,
+  },
+  VirEnv_63: {
+    // the crossing of the two paths
+    initialPosition: {
+      lng: 218.2 / 111000,
+      lat: 267.4 / 112000,
+    },
+    overlayCoords: VirEnv_63.overlayCoords,
+    bounds: VirEnv_63.bounds,
+    center: [0.00195072177200, 0.00236352546254],
     zoom: 17,
   },
 };

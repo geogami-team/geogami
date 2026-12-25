@@ -331,3 +331,19 @@ export const VirEnv_62: Readonly<any> = {
     [0.00266538434317 + 0.002, 0.00306581760655 + 0.001], // Northeast coordinates (lng,lat)
   ],
 };
+
+// A painted path cross with 4 houses and 4 trees on a flat env 41-size terrain. The map covers Unity x 65.2..367.8 and z 116.1..413.4.
+// Placement fitted to the path cross (0.5 m) and 5 of the 8 symbols (0.9-4.1 m). The map draws the left house,
+// the upper house and the left tree 10-26 m away from where the VE prefab puts them.
+export const VirEnv_63: Readonly<any> = {
+  overlayCoords: [
+    [0.00058760347362, 0.00369065931186],
+    [0.00331384007039, 0.00369065931186],
+    [0.00331384007039, 0.00103639161321],
+    [0.00058760347362, 0.00103639161321],
+  ],
+  bounds: [
+    [0.00058760347362 - 0.002, 0.00103639161321 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00331384007039 + 0.002, 0.00369065931186 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
