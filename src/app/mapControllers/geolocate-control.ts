@@ -49,7 +49,7 @@ export class GeolocateControl {
                 if (this.map && this.map.getLayer('geolocate')) {
                     this.map.getSource('geolocate').setData({
                         type: 'Point',
-                        coordinates: [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 111200]
+                        coordinates: [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 112000]
                     });
                 }
             });

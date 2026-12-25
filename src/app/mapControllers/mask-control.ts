@@ -41,7 +41,7 @@ export class MaskControl {
             // VR world
             this.avatarPositionSubscription = this.geolocationService.avatarGeolocationSubscription.subscribe(
                 avatarPosition => {
-                this.coords = [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 111200];
+                this.coords = [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 112000];
             });
         }
     }
