@@ -18,7 +18,8 @@ import {
   VirEnv_51,
   VirEnv_52,
   VirEnv_60,
-  VirEnv_61
+  VirEnv_61,
+  VirEnv_62
 } from "./virEnvsProperties";
 
 export const virEnvLayers: Readonly<any> = {
@@ -615,5 +616,16 @@ export const virEnvLayers: Readonly<any> = {
     bounds: VirEnv_61.bounds,
     center: [0.00196334538357, 0.00236827437663],
     zoom: 16,
+  },
+  VirEnv_62: {
+    // the open grass between the four landmarks
+    initialPosition: {
+      lng: 204.8 / 111000,
+      lat: 260.9 / 112000,
+    },
+    overlayCoords: VirEnv_62.overlayCoords,
+    bounds: VirEnv_62.bounds,
+    center: [0.00187646033095, 0.00236668880071],
+    zoom: 17,
   },
 };

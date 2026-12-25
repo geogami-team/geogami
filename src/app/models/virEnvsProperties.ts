@@ -316,3 +316,18 @@ export const VirEnv_61: Readonly<any> = {
     [0.00362996015667 + 0.002, 0.00401877276224 + 0.001], // Northeast coordinates (lng,lat)
   ],
 };
+
+// Four landmarks on a flat grass copy of the env 41 terrain. The map covers Unity x 120.7..295.9 and z 186.8..343.4.
+// Placement fitted to the four symbols (tree, ice cream cart, house, fountain); they are hand-placed, residuals 0.7-2.5 m.
+export const VirEnv_62: Readonly<any> = {
+  overlayCoords: [
+    [0.00108753631872, 0.00306581760655],
+    [0.00266538434317, 0.00306581760655],
+    [0.00266538434317, 0.00166755999488],
+    [0.00108753631872, 0.00166755999488],
+  ],
+  bounds: [
+    [0.00108753631872 - 0.002, 0.00166755999488 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00266538434317 + 0.002, 0.00306581760655 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
