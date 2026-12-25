@@ -601,7 +601,7 @@ export const virEnvLayers: Readonly<any> = {
     },
     overlayCoords: VirEnv_60.overlayCoords,
     bounds: VirEnv_60.bounds,
-    center: [0.00716103457207, 0.0066984663365],
+    center: [0.00750972972973, 0.00692946428571],
     zoom: 15,
   },
 };
