@@ -347,3 +347,19 @@ export const VirEnv_63: Readonly<any> = {
     [0.00331384007039 + 0.002, 0.00369065931186 + 0.001], // Northeast coordinates (lng,lat)
   ],
 };
+
+// Three painted paths crossing in a star, 6 houses and 6 trees, on a flat env 41-size terrain. The map covers Unity x 68.9..366.7 and z 116.8..408.9.
+// Placement fitted to the paths (mean 0.6 m) and the 6 outer symbols (1.1-4.7 m). The map draws the inner 3 houses and 3 trees
+// about 60-68 m from the crossing; the VE prefab puts them at 41-50 m, so they are 15-25 m off.
+export const VirEnv_64: Readonly<any> = {
+  overlayCoords: [
+    [0.00062071192646, 0.00365072782400],
+    [0.00330398155053, 0.00365072782400],
+    [0.00330398155053, 0.00104326179717],
+    [0.00062071192646, 0.00104326179717],
+  ],
+  bounds: [
+    [0.00062071192646 - 0.002, 0.00104326179717 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00330398155053 + 0.002, 0.00365072782400 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
