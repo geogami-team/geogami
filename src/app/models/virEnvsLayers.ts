@@ -17,7 +17,8 @@ import {
   VirEnv_50,
   VirEnv_51,
   VirEnv_52,
-  VirEnv_60
+  VirEnv_60,
+  VirEnv_61
 } from "./virEnvsProperties";
 
 export const virEnvLayers: Readonly<any> = {
@@ -603,5 +604,16 @@ export const virEnvLayers: Readonly<any> = {
     bounds: VirEnv_60.bounds,
     center: [0.00750972972973, 0.00692946428571],
     zoom: 15,
+  },
+  VirEnv_61: {
+    // a path junction near the middle of the map
+    initialPosition: {
+      lng: 240.3 / 111000,
+      lat: 219.9 / 112000,
+    },
+    overlayCoords: VirEnv_61.overlayCoords,
+    bounds: VirEnv_61.bounds,
+    center: [0.00196334538357, 0.00236827437663],
+    zoom: 16,
   },
 };

@@ -301,3 +301,18 @@ export const VirEnv_60: Readonly<any> = {
     [0.01481198198198 + 0.002, 0.01382924107143 + 0.002], // Northeast coordinates (lng,lat)
   ],
 };
+
+// Curvy paths on the env 41 terrain (440 x 531 m). The map covers Unity x 32.9..402.9 and z 80.4..450.1.
+// Placement fitted to the paths painted on the VE terrain (mean offset 0.6 m).
+export const VirEnv_61: Readonly<any> = {
+  overlayCoords: [
+    [0.00029673061047, 0.00401877276224],
+    [0.00362996015667, 0.00401877276224],
+    [0.00362996015667, 0.00071777599103],
+    [0.00029673061047, 0.00071777599103],
+  ],
+  bounds: [
+    [0.00029673061047 - 0.002, 0.00071777599103 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00362996015667 + 0.002, 0.00401877276224 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
