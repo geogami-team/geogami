@@ -1,0 +1,51 @@
+// A light page background (it follows the theme), so the white cards stand out.
+ion-content {
+  --background: var(--ion-color-light, #f4f5f8);
+}
+
+// One centred column with space on both sides, instead of the whole width of the window.
+.page-column {
+  max-width: 900px;
+  margin: 0 auto;
+
+  ion-card {
+    margin: 0 0 16px;
+  }
+
+  ion-searchbar {
+    padding: 0;
+    margin-bottom: 8px;
+  }
+}
+
+.note {
+  margin: 4px 4px 12px;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: var(--ion-color-medium-shade, var(--ion-color-medium));
+}
+
+.badges ion-badge {
+  margin-right: 6px;
+}
+
+// The same colours as the RW / VE badges in the dashboard (.geo-badge-rw / -ve in its app.R).
+ion-badge.world-real {
+  --background: #198754;
+  --color: #fff;
+}
+
+ion-badge.world-virtual {
+  --background: #6f42c1;
+  --color: #fff;
+}
+
+.empty {
+  margin: 16px;
+  color: var(--ion-color-medium-shade, var(--ion-color-medium));
+}
+
+.status {
+  margin-top: 16px;
+  text-align: center;
+}

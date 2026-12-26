@@ -2821,6 +2821,9 @@ export class PlayingGamePage implements OnInit, OnDestroy {
     this.targetHeading = 360 - (this.compassHeading - bearing);
   }
 
+  // Hidden for now: set to true to show "Copy diagnostic details" on the end-of-game card again.
+  showDiagnosticsButton = false;
+
   // For problem reports: the play id, game and build, without the player's name.
   async copyDiagnostics() {
     try {

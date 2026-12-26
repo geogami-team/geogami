@@ -16,7 +16,12 @@ import {
   VirEnv_47,
   VirEnv_50,
   VirEnv_51,
-  VirEnv_52
+  VirEnv_52,
+  VirEnv_60,
+  VirEnv_61,
+  VirEnv_62,
+  VirEnv_63,
+  VirEnv_64
 } from "./virEnvsProperties";
 
 export const virEnvLayers: Readonly<any> = {
@@ -589,6 +594,62 @@ export const virEnvLayers: Readonly<any> = {
     overlayCoords: VirEnv_52.overlayCoords,
     bounds: VirEnv_52.bounds,
     center: [0.00198508411081081, 0.00237327009276786],
+    zoom: 17,
+  },
+  // about 1.7 x 1.6 km, four times wider than the other street envs, hence the lower zoom
+  VirEnv_60: {
+    name: "Radebeul",
+    initialPosition: {
+      lng: 741.7 / 111000,
+      lat: 1159.1 / 112000,
+    },
+    overlayCoords: VirEnv_60.overlayCoords,
+    bounds: VirEnv_60.bounds,
+    center: [0.00750972972973, 0.00692946428571],
+    zoom: 15,
+  },
+  VirEnv_61: {
+    // a path junction near the middle of the map
+    initialPosition: {
+      lng: 240.3 / 111000,
+      lat: 219.9 / 112000,
+    },
+    overlayCoords: VirEnv_61.overlayCoords,
+    bounds: VirEnv_61.bounds,
+    center: [0.00196334538357, 0.00236827437663],
+    zoom: 16,
+  },
+  VirEnv_62: {
+    // the open grass between the four landmarks
+    initialPosition: {
+      lng: 204.8 / 111000,
+      lat: 260.9 / 112000,
+    },
+    overlayCoords: VirEnv_62.overlayCoords,
+    bounds: VirEnv_62.bounds,
+    center: [0.00187646033095, 0.00236668880071],
+    zoom: 17,
+  },
+  VirEnv_63: {
+    // the crossing of the two paths
+    initialPosition: {
+      lng: 218.2 / 111000,
+      lat: 267.4 / 112000,
+    },
+    overlayCoords: VirEnv_63.overlayCoords,
+    bounds: VirEnv_63.bounds,
+    center: [0.00195072177200, 0.00236352546254],
+    zoom: 17,
+  },
+  VirEnv_64: {
+    // the crossing of the three paths
+    initialPosition: {
+      lng: 219.3 / 111000,
+      lat: 271.7 / 112000,
+    },
+    overlayCoords: VirEnv_64.overlayCoords,
+    bounds: VirEnv_64.bounds,
+    center: [0.00196234673849, 0.00234699481059],
     zoom: 17,
   },
 };

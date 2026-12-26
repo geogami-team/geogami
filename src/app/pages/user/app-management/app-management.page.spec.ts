@@ -49,9 +49,9 @@ describe("AppManagementPage", () => {
     expect(APP_MANAGEMENT_ROLES).toEqual(["admin"]);
   });
 
-  it("lists the users, the editor visibility, the app updates and the audit log, in that order", async () => {
+  it("lists the users, the deleted games, the editor visibility, the app updates and the audit log, in that order", async () => {
     await open();
-    expect(page.tiles.map((t) => t.id)).toEqual(["users", "editor-visibility", "app-version", "live-plays", "audit-log"]);
+    expect(page.tiles.map((t) => t.id)).toEqual(["users", "deleted-games", "editor-visibility", "app-version", "live-plays", "audit-log"]);
     expect(text()).toContain("AppManagement.users.title");
     expect(text()).toContain("EditorVisibility.cardTitle");
     expect(text()).toContain("AppVersion.cardTitle");
@@ -63,6 +63,8 @@ describe("AppManagementPage", () => {
     await open();
     tile("users").click();
     expect(nav.navigateForward).toHaveBeenCalledWith("user/user-management");
+    tile("deleted-games").click();
+    expect(nav.navigateForward).toHaveBeenCalledWith("user/deleted-games");
     tile("editor-visibility").click();
     expect(nav.navigateForward).toHaveBeenCalledWith("user/editor-visibility");
     tile("app-version").click();

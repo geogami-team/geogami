@@ -1,4 +1,5 @@
 import { APP_VERSION_MANAGER_ROLES } from "./app-version";
+import { DELETED_GAMES_ROLES } from "./deleted-game";
 import { EDITOR_VISIBILITY_MANAGER_ROLES } from "./editor-features";
 import { LIVE_PLAYS_ROLES } from "./play-session";
 
@@ -33,6 +34,14 @@ export const APP_MANAGEMENT_TILES: ReadonlyArray<AppManagementTile> = [
     descriptionKey: "AppManagement.users.description",
     route: "user/user-management",
     roles: ["admin"],
+  },
+  {
+    id: "deleted-games",
+    icon: "trash-outline",
+    titleKey: "DeletedGames.title",
+    descriptionKey: "DeletedGames.description",
+    route: "user/deleted-games",
+    roles: DELETED_GAMES_ROLES,
   },
   {
     id: "editor-visibility",

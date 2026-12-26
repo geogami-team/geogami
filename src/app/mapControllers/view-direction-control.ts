@@ -67,7 +67,7 @@ export class ViewDirectionControl {
                     if (this.map != undefined && this.isInitalized) {
                         this.map.getSource('viewDirection').setData({
                             type: 'Point',
-                            coordinates: [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 111200]
+                            coordinates: [parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 112000]
                         });
                     }
                 });

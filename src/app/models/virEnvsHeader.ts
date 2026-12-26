@@ -322,6 +322,31 @@ export const VirEnvHeaders: ReadonlyArray<VirEnvHeader> = [
     layerName: "VirEnv_59",
     img_url: "assets/vir_envs_layers/VirEnv_58.png",
   },
+  {
+    envName: "Radebeul",
+    layerName: "VirEnv_60",
+    img_url: "assets/vir_envs_layers/VirEnv_60.png",
+  },
+  {
+    envName: "VirEnv_61",
+    layerName: "VirEnv_61",
+    img_url: "assets/vir_envs_layers/VirEnv_61.png",
+  },
+  {
+    envName: "VirEnv_62",
+    layerName: "VirEnv_62",
+    img_url: "assets/vir_envs_layers/VirEnv_62.png",
+  },
+  {
+    envName: "VirEnv_63",
+    layerName: "VirEnv_63",
+    img_url: "assets/vir_envs_layers/VirEnv_63.png",
+  },
+  {
+    envName: "VirEnv_64",
+    layerName: "VirEnv_64",
+    img_url: "assets/vir_envs_layers/VirEnv_64.png",
+  },
 ];
 
 // Task editors pass the current environment so their saved selection remains visible.

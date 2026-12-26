@@ -41,7 +41,7 @@ export class PanControl {
             this.avatarPositionSubscription = this.geolocationService.avatarGeolocationSubscription.subscribe(
                 avatarPosition => {
                     if (this.map != undefined && this.panType == PanType.Center) {
-                        this.map.setCenter([parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 111200]);
+                        this.map.setCenter([parseFloat(avatarPosition["x"]) / 111000, parseFloat(avatarPosition["z"]) / 112000]);
                     }
                 }
             );

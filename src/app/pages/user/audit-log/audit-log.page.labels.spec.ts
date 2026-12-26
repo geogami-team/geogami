@@ -10,6 +10,8 @@ describe("AuditLogPage labels and summaries", () => {
       expect(page.actionLabel("account.create.admin")).toBe("Account created (by admin)");
       expect(page.actionLabel("game.create")).toBe("Game created");
       expect(page.actionLabel("game.update")).toBe("Game edited");
+      expect(page.actionLabel("game.delete")).toBe("Game deleted");
+      expect(page.actionLabel("game.restore")).toBe("Game restored");
     });
 
     it("keeps the existing labels and falls back to the code for unknown actions", () => {
@@ -42,7 +44,13 @@ describe("AuditLogPage labels and summaries", () => {
       expect(page.metaSummary({ action: "game.update", meta: { name: "Campus walk" } })).toBe("Campus walk");
     });
 
+    it("shows the name of a deleted or restored game", () => {
+      expect(page.metaSummary({ action: "game.delete", meta: { name: "Campus walk" } })).toBe("Campus walk");
+      expect(page.metaSummary({ action: "game.restore", meta: { name: "Campus walk" } })).toBe("Campus walk");
+    });
+
     it("copes with entries that have no meta", () => {
+      expect(page.metaSummary({ action: "game.delete" })).toBe("?");
       expect(page.metaSummary({ action: "game.update" })).toBe("?");
       expect(page.metaSummary({ action: "game.create" })).toBe("?");
     });

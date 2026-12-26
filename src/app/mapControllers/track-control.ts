@@ -50,7 +50,7 @@ export class TrackControl {
                 avatarPosition => {
                     this.path.geometry.coordinates.push([
                         parseFloat(avatarPosition["x"]) / 111000,
-                        parseFloat(avatarPosition["z"]) / 111200
+                        parseFloat(avatarPosition["z"]) / 112000
                     ]);
                     if (this.map && this.map.getSource('track')) {
                         this.map.getSource('track').setData(this.path);

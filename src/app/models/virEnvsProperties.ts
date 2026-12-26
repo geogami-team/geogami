@@ -286,3 +286,80 @@ export const VirEnv_52: Readonly<any> = {
     [0.00396894311981982 + 0.002, 0.00474566607491071 + 0.002], // Northeast coordinates (lng,lat)
   ],
 };
+
+// Radebeul. The map covers Unity x 23.0..1644.1 and z 3.3..1548.9 (1621 x 1546 m), not the whole env.
+// Placement fitted to the 52 street signs of the VE prefab: all of them fall on the map's roads.
+export const VirEnv_60: Readonly<any> = {
+  overlayCoords: [
+    [0.00020747747748, 0.01382924107143],
+    [0.01481198198198, 0.01382924107143],
+    [0.01481198198198, 0.0000296875],
+    [0.00020747747748, 0.0000296875],
+  ],
+  bounds: [
+    [0.00020747747748 - 0.002, 0.0000296875 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.01481198198198 + 0.002, 0.01382924107143 + 0.002], // Northeast coordinates (lng,lat)
+  ],
+};
+
+// Curvy paths on the env 41 terrain (440 x 531 m). The map covers Unity x 32.9..402.9 and z 80.4..450.1.
+// Placement fitted to the paths painted on the VE terrain (mean offset 0.6 m).
+export const VirEnv_61: Readonly<any> = {
+  overlayCoords: [
+    [0.00029673061047, 0.00401877276224],
+    [0.00362996015667, 0.00401877276224],
+    [0.00362996015667, 0.00071777599103],
+    [0.00029673061047, 0.00071777599103],
+  ],
+  bounds: [
+    [0.00029673061047 - 0.002, 0.00071777599103 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00362996015667 + 0.002, 0.00401877276224 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
+
+// Four landmarks on a flat grass copy of the env 41 terrain. The map covers Unity x 120.7..295.9 and z 186.8..343.4.
+// Placement fitted to the four symbols (tree, ice cream cart, house, fountain); they are hand-placed, residuals 0.7-2.5 m.
+export const VirEnv_62: Readonly<any> = {
+  overlayCoords: [
+    [0.00108753631872, 0.00306581760655],
+    [0.00266538434317, 0.00306581760655],
+    [0.00266538434317, 0.00166755999488],
+    [0.00108753631872, 0.00166755999488],
+  ],
+  bounds: [
+    [0.00108753631872 - 0.002, 0.00166755999488 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00266538434317 + 0.002, 0.00306581760655 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
+
+// A painted path cross with 4 houses and 4 trees on a flat env 41-size terrain. The map covers Unity x 65.2..367.8 and z 116.1..413.4.
+// Placement fitted to the path cross (0.5 m) and 5 of the 8 symbols (0.9-4.1 m). The map draws the left house,
+// the upper house and the left tree 10-26 m away from where the VE prefab puts them.
+export const VirEnv_63: Readonly<any> = {
+  overlayCoords: [
+    [0.00058760347362, 0.00369065931186],
+    [0.00331384007039, 0.00369065931186],
+    [0.00331384007039, 0.00103639161321],
+    [0.00058760347362, 0.00103639161321],
+  ],
+  bounds: [
+    [0.00058760347362 - 0.002, 0.00103639161321 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00331384007039 + 0.002, 0.00369065931186 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
+
+// Three painted paths crossing in a star, 6 houses and 6 trees, on a flat env 41-size terrain. The map covers Unity x 68.9..366.7 and z 116.8..408.9.
+// Placement fitted to the paths (mean 0.6 m) and the 6 outer symbols (1.1-4.7 m). The map draws the inner 3 houses and 3 trees
+// about 60-68 m from the crossing; the VE prefab puts them at 41-50 m, so they are 15-25 m off.
+export const VirEnv_64: Readonly<any> = {
+  overlayCoords: [
+    [0.00062071192646, 0.00365072782400],
+    [0.00330398155053, 0.00365072782400],
+    [0.00330398155053, 0.00104326179717],
+    [0.00062071192646, 0.00104326179717],
+  ],
+  bounds: [
+    [0.00062071192646 - 0.002, 0.00104326179717 - 0.0035], // Southwest coordinates (lng,lat)
+    [0.00330398155053 + 0.002, 0.00365072782400 + 0.001], // Northeast coordinates (lng,lat)
+  ],
+};
