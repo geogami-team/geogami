@@ -97,6 +97,8 @@ export class AuditLogPage implements OnInit {
       "appVersion.update": "App update prompt changed",
       "game.create": "Game created",
       "game.update": "Game edited",
+      "game.delete": "Game deleted",
+      "game.restore": "Game restored",
       "security.rateLimit": "Rate limit reached",
     };
     return map[action] || action;
@@ -133,6 +135,9 @@ export class AuditLogPage implements OnInit {
     if (entry.action === "game.update") {
       const fields = Array.isArray(m.changedFields) ? m.changedFields.join(", ") : "";
       return `${m.name || "?"}${fields ? " · changed: " + fields : ""}`;
+    }
+    if (entry.action === "game.delete" || entry.action === "game.restore") {
+      return m.name || "?";
     }
     if (entry.action === "security.rateLimit") {
       return `${m.endpoint || "?"}${

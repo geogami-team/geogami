@@ -3,6 +3,7 @@ import { PreloadAllModules, RouterModule, Routes } from "@angular/router";
 import { AuthGuard, ConfirmedOrGuestGuard, RoleGuard } from "./services/auth-gard.service";
 import { EDITOR_VISIBILITY_MANAGER_ROLES } from "./models/editor-features";
 import { APP_MANAGEMENT_ROLES } from "./models/app-management";
+import { DELETED_GAMES_ROLES } from "./models/deleted-game";
 import { APP_VERSION_MANAGER_ROLES } from "./models/app-version";
 import { LIVE_PLAYS_ROLES } from "./models/play-session";
 
@@ -205,7 +206,7 @@ const routes: Routes = [
       ).then((m) => m.CreateGameVirtualMenuPageModule),
   },
   {
-    // The administrators' hub: users, Simple/Advanced visibility, app updates, audit log.
+    // The administrators' hub: users, deleted games, Simple/Advanced visibility, app updates, audit log.
     path: "user/app-management",
     loadChildren: () =>
       import("./pages/user/app-management/app-management.module").then(
@@ -229,6 +230,16 @@ const routes: Routes = [
         (m) => m.AuditLogPageModule
       ),
     canActivate: [AuthGuard],
+  },
+  {
+    // Every deleted game, and a way to bring one back — admin only.
+    path: "user/deleted-games",
+    loadChildren: () =>
+      import("./pages/user/deleted-games/deleted-games.module").then(
+        (m) => m.DeletedGamesPageModule
+      ),
+    canActivate: [AuthGuard, RoleGuard],
+    data: { roles: DELETED_GAMES_ROLES },
   },
   {
     // Simple/Advanced editor policy — admin only.

@@ -200,6 +200,24 @@ export class GamesService {
       .toPromise();
   }
 
+  // Every deleted game (admin only). Deleting only hides a game.
+  getDeletedGames(): Promise<any> {
+    return this.http
+      .get(`${environment.apiURL}/game/deleted`, {
+        headers: this.createHeaders(),
+      })
+      .toPromise();
+  }
+
+  // Bring a deleted game back (admin only).
+  restoreGame(id: string): Promise<any> {
+    return this.http
+      .put(`${environment.apiURL}/game/restore/${id}`, null, {
+        headers: this.createHeaders(),
+      })
+      .toPromise();
+  }
+
   getUserGames(): Promise<any> {
     return this.http
       .get(`${environment.apiURL}/user/games`, {

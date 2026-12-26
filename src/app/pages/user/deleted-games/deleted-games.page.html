@@ -1,0 +1,80 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button
+        color="dark"
+        defaultHref="/user/app-management"
+        [text]="'General.back_button' | translate"
+      ></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ "DeletedGames.title" | translate }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- One centred column, like the other management pages. -->
+  <div class="page-column">
+    <p class="note">{{ "DeletedGames.intro" | translate }}</p>
+
+    <ion-card *ngIf="failed" color="danger" role="alert">
+      <ion-card-content>
+        <p>{{ "DeletedGames.loadFailed" | translate }}</p>
+        <ion-button fill="outline" color="light" (click)="load()">{{ "DeletedGames.retry" | translate }}</ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="status" *ngIf="loading && !loaded">
+      <ion-spinner name="dots"></ion-spinner>
+    </div>
+
+    <ng-container *ngIf="loaded">
+      <ion-searchbar
+        [(ngModel)]="search"
+        (ngModelChange)="onSearch()"
+        [placeholder]="'DeletedGames.search' | translate"
+        [attr.aria-label]="'DeletedGames.search' | translate"
+      ></ion-searchbar>
+      <p class="note count">{{ "DeletedGames.count" | translate: { shown: matches.length, total: games.length } }}</p>
+
+      <ion-card>
+        <ion-list lines="full">
+          <ion-item *ngFor="let game of matches | slice: 0:limit; trackBy: trackById" class="game">
+            <ion-label class="ion-text-wrap">
+              <h2>{{ game.name }}</h2>
+              <p *ngIf="game.place">{{ game.place }}</p>
+              <p class="badges">
+                <ion-badge [class.world-virtual]="game.isVRWorld" [class.world-real]="!game.isVRWorld">{{ (game.isVRWorld ? "DeletedGames.virtual" : "DeletedGames.real") | translate }}</ion-badge>
+                <ion-badge color="medium">{{ (game.isMultiplayerGame ? "DeletedGames.multi" : "DeletedGames.single") | translate }}</ion-badge>
+                <ion-badge *ngIf="!game.isPublished" color="medium">{{ "DeletedGames.draft" | translate }}</ion-badge>
+              </p>
+              <p>{{ "DeletedGames.owner" | translate }}: {{ game.owner?.username || ("DeletedGames.unknown" | translate) }}</p>
+              <p class="deleted" *ngIf="game.deletedAt">
+                {{ "DeletedGames.deletedAt" | translate }}: {{ game.deletedAt | date: "medium" }} ·
+                {{ "DeletedGames.deletedBy" | translate }}: {{ game.deletedBy?.username || ("DeletedGames.unknown" | translate) }}
+              </p>
+              <!-- Deleted before deletions were recorded: the last change is the closest there is. -->
+              <p class="deleted" *ngIf="!game.deletedAt">
+                {{ "DeletedGames.notRecorded" | translate }}<ng-container *ngIf="game.updatedAt">
+                  · {{ "DeletedGames.lastChange" | translate }}: {{ game.updatedAt | date: "medium" }}</ng-container>
+              </p>
+            </ion-label>
+            <ion-button
+              slot="end"
+              fill="outline"
+              [disabled]="restoringId !== null"
+              [attr.aria-label]="('DeletedGames.restore' | translate) + ': ' + game.name"
+              (click)="restore(game)"
+            >{{ "DeletedGames.restore" | translate }}</ion-button>
+          </ion-item>
+        </ion-list>
+        <p class="empty" *ngIf="matches.length === 0">
+          {{ (games.length === 0 ? "DeletedGames.none" : "DeletedGames.noResults") | translate }}
+        </p>
+      </ion-card>
+
+      <div class="status" *ngIf="matches.length > limit">
+        <ion-button fill="outline" (click)="showMore()">{{ "DeletedGames.showMore" | translate }}</ion-button>
+      </div>
+    </ng-container>
+  </div>
+</ion-content>
