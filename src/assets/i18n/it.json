@@ -740,7 +740,8 @@
     "cancel": "Annulla",
     "confirmHeader": "Ripristinare questo gioco?",
     "confirmPublished": "Il gioco era pubblicato: tutti potranno subito vederlo e giocarci di nuovo.",
-    "confirmDraft": "Il gioco era una bozza: lo vedranno solo i suoi autori e gli amministratori.",
+    "confirmDraft": "Il gioco era una bozza. Non compare nell'elenco pubblico dei giochi, ma i link esistenti funzionano di nuovo per chiunque ne abbia uno.",
+    "stateChanged": "Lo stato di pubblicazione di questo gioco è cambiato da quando hai aperto questo elenco.",
     "restored": "“{{name}}” è stato ripristinato.",
     "alreadyRestored": "Questo gioco era già stato ripristinato.",
     "restoreFailed": "Impossibile ripristinare il gioco."

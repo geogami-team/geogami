@@ -740,7 +740,8 @@
     "cancel": "Abbrechen",
     "confirmHeader": "Dieses Spiel wiederherstellen?",
     "confirmPublished": "Das Spiel war veröffentlicht. Alle können es sofort wieder sehen und spielen.",
-    "confirmDraft": "Das Spiel war ein Entwurf. Nur seine Autoren und Administratoren sehen es.",
+    "confirmDraft": "Das Spiel war ein Entwurf. Es erscheint nicht in der öffentlichen Spieleliste, aber bestehende Links funktionieren wieder, für alle, die einen haben.",
+    "stateChanged": "Der Veröffentlichungsstatus dieses Spiels hat sich geändert, seit du diese Liste geöffnet hast.",
     "restored": "„{{name}}“ wurde wiederhergestellt.",
     "alreadyRestored": "Dieses Spiel wurde bereits wiederhergestellt.",
     "restoreFailed": "Das Spiel konnte nicht wiederhergestellt werden."

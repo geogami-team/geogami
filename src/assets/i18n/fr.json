@@ -740,7 +740,8 @@
     "cancel": "Annuler",
     "confirmHeader": "Restaurer ce jeu ?",
     "confirmPublished": "Le jeu était publié : tout le monde pourra de nouveau le voir et y jouer immédiatement.",
-    "confirmDraft": "Le jeu était un brouillon : seuls ses auteurs et les administrateurs le verront.",
+    "confirmDraft": "Le jeu était un brouillon. Il n'apparaît pas dans la liste publique des jeux, mais les liens existants fonctionnent de nouveau pour toute personne qui en possède un.",
+    "stateChanged": "L'état de publication de ce jeu a changé depuis que vous avez ouvert cette liste.",
     "restored": "« {{name}} » a été restauré.",
     "alreadyRestored": "Ce jeu avait déjà été restauré.",
     "restoreFailed": "Le jeu n'a pas pu être restauré."

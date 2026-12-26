@@ -131,7 +131,7 @@ describe("DeletedGamesPage", () => {
       (rows()[0].querySelector("ion-button") as HTMLElement).click();
       await fixture.whenStable();
       fixture.detectChanges();
-      expect(games.restoreGame.calls.allArgs()).toEqual([["1"]]);
+      expect(games.restoreGame.calls.allArgs()).toEqual([["1", true]]);
       expect(page.games.map((g) => g._id)).toEqual(["2"]);
       expect(rows().length).toBe(1);
       expect(util.showToast).toHaveBeenCalled();
@@ -145,6 +145,34 @@ describe("DeletedGamesPage", () => {
       expect(alerts.create.calls.mostRecent().args[0].message).toBe("DeletedGames.confirmPublished");
       await page.restore(page.games[1]);
       expect(alerts.create.calls.mostRecent().args[0].message).toBe("DeletedGames.confirmDraft");
+    });
+
+    it("asks again when the game was published in the meantime, and restores what was confirmed last", async () => {
+      await open([game("1", { isPublished: false })]);
+      games.restoreGame.and.returnValues(
+        Promise.reject({ status: 409, error: { content: { _id: "1", isPublished: true } } }),
+        Promise.resolve({})
+      );
+      await page.restore(page.games[0]);
+      expect(alerts.create.calls.allArgs().map(([options]) => options.message)).toEqual([
+        "DeletedGames.confirmDraft",
+        "DeletedGames.stateChanged DeletedGames.confirmPublished",
+      ]);
+      expect(games.restoreGame.calls.allArgs()).toEqual([["1", false], ["1", true]]);
+      expect(page.games.length).toBe(0);
+    });
+
+    it("keeps the game, with its new state, when the second question is cancelled", async () => {
+      await open([game("1", { isPublished: false })]);
+      games.restoreGame.and.callFake(() => {
+        answer = "cancel";
+        return Promise.reject({ status: 409, error: { content: { _id: "1", isPublished: true } } });
+      });
+      await page.restore(page.games[0]);
+      expect(games.restoreGame).toHaveBeenCalledTimes(1);
+      expect(page.matches.map((g) => g.isPublished)).toEqual([true]);
+      expect(util.showToast).not.toHaveBeenCalled();
+      expect(page.restoringId).toBeNull();
     });
 
     it("does nothing when cancelled", async () => {

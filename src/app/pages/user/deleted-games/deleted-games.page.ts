@@ -70,8 +70,7 @@ export class DeletedGamesPage {
     if (this.restoringId) return;
     this.restoringId = game._id;
     try {
-      if (!(await this.confirmRestore(game))) return;
-      await this.gamesService.restoreGame(game._id);
+      if (!(await this.confirmAndRestore(game))) return;
       this.remove(game);
       this.utilService.showToast(this.translate.instant("DeletedGames.restored", { name: game.name }), "dark");
     } catch (error) {
@@ -100,13 +99,38 @@ export class DeletedGamesPage {
     this.applySearch();
   }
 
-  private async confirmRestore(game: DeletedGame): Promise<boolean> {
+  /**
+   * Restores the game as what the administrator confirmed, published or draft. If an
+   * author changed that in the meantime, the list is corrected and the question asked
+   * again. False when the administrator cancels.
+   */
+  private async confirmAndRestore(game: DeletedGame): Promise<boolean> {
+    let reviewed = game;
+    let changed = false;
+    while (await this.confirmRestore(reviewed, changed)) {
+      try {
+        await this.gamesService.restoreGame(reviewed._id, reviewed.isPublished);
+        return true;
+      } catch (error) {
+        const current = error && error.status === 409 && error.error && error.error.content;
+        if (!current) throw error;
+        reviewed = { ...reviewed, isPublished: current.isPublished };
+        changed = true;
+        this.games = this.games.map((other) => (other._id === reviewed._id ? reviewed : other));
+        this.applySearch();
+      }
+    }
+    return false;
+  }
+
+  private async confirmRestore(game: DeletedGame, changed: boolean): Promise<boolean> {
+    const effect = this.translate.instant(
+      game.isPublished ? "DeletedGames.confirmPublished" : "DeletedGames.confirmDraft"
+    );
     const alert = await this.alertController.create({
       header: this.translate.instant("DeletedGames.confirmHeader"),
       subHeader: game.name,
-      message: this.translate.instant(
-        game.isPublished ? "DeletedGames.confirmPublished" : "DeletedGames.confirmDraft"
-      ),
+      message: changed ? `${this.translate.instant("DeletedGames.stateChanged")} ${effect}` : effect,
       buttons: [
         { text: this.translate.instant("DeletedGames.cancel"), role: "cancel" },
         { text: this.translate.instant("DeletedGames.restore"), role: "confirm" },

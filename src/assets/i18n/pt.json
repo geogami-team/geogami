@@ -740,7 +740,8 @@
     "cancel": "Cancelar",
     "confirmHeader": "Restaurar este jogo?",
     "confirmPublished": "O jogo estava publicado: todos poderão vê-lo e jogá-lo de novo de imediato.",
-    "confirmDraft": "O jogo era um rascunho: só os seus autores e os administradores o verão.",
+    "confirmDraft": "O jogo era um rascunho. Não aparece na lista pública de jogos, mas as ligações existentes voltam a funcionar para quem tiver uma.",
+    "stateChanged": "O estado de publicação deste jogo mudou desde que abriu esta lista.",
     "restored": "“{{name}}” foi restaurado.",
     "alreadyRestored": "Este jogo já tinha sido restaurado.",
     "restoreFailed": "Não foi possível restaurar o jogo."

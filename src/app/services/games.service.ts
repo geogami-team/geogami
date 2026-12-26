@@ -209,10 +209,11 @@ export class GamesService {
       .toPromise();
   }
 
-  // Bring a deleted game back (admin only).
-  restoreGame(id: string): Promise<any> {
+  // Bring a deleted game back (admin only). isPublished is what the administrator was
+  // told the game is; the server answers 409 when that has changed in the meantime.
+  restoreGame(id: string, isPublished: boolean): Promise<any> {
     return this.http
-      .put(`${environment.apiURL}/game/restore/${id}`, null, {
+      .put(`${environment.apiURL}/game/restore/${id}`, { isPublished }, {
         headers: this.createHeaders(),
       })
       .toPromise();

@@ -740,7 +740,8 @@
     "cancel": "Cancel",
     "confirmHeader": "Restore this game?",
     "confirmPublished": "The game was published, so everyone can see and play it again right away.",
-    "confirmDraft": "The game was a draft, so only its authors and administrators will see it.",
+    "confirmDraft": "The game was a draft. It stays out of the public game list, but existing links to it work again, for anyone who has one.",
+    "stateChanged": "The publish state of this game has changed since you opened this list.",
     "restored": "“{{name}}” was restored.",
     "alreadyRestored": "This game had already been restored.",
     "restoreFailed": "The game could not be restored."
